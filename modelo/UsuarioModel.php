@@ -1,4 +1,5 @@
 <?php
+ feature/usuario-model
 class UsuarioModel {
     private $pdo 
     public function __construct($pdo){
@@ -22,4 +23,12 @@ class UsuarioModel {
     }
 
 }
+
+    declare (strict_types=1);
+    namespace modelo;
+    
+    class UsuarioModel {
+
+    }
+ main
 ?>
