@@ -1,30 +1,44 @@
 <?php
-namespace ModeloLibro;
-use PDO;
-class LibroModel{
-private PDO $pdo;
+    declare (strict_types=1);
+    namespace modelo;
+    use PDO;
+use PDOException;
 
- public function __construct(PDO $pdo)
-    {
-        $this->pdo = $pdo;
-    }
+    class LibroModel{
+        private PDO $pdo;
 
-    public function obtenerLibros(int $usuario_id)
-    {
-        $sql = "SELECT * FROM libros WHERE usuario_id = :usuario_id;";
-        $stmt = $this->pdo->prepare($sql);
-        $stmt->bindParam(':usuario_id', $usuario_id);
-        $stmt->execute();
-        return $stmt->fetchAll(PDO::FETCH_ASSOC);
-    }
+    public function __construct(PDO $pdo) {
+            $this->pdo = $pdo;
+        }
 
-    public function agregarLibro(int $usuario_id,string $texto)
-    {
-        $sql = "INSERT INTO libros (usuario_id,titulo, leido) VALUES (:usuario_id,:libro, 0)";
-        $stmt = $this->pdo->prepare($sql);
-        $stmt->bindParam(':usuario_id', $usuario_id);
-        $stmt->bindParam(':libro', $texto);
-        return $stmt->execute();
-    }
+        public function obtenerLibros(int $usuario_id): array {
+            try {
+                $sql = "SELECT * FROM libros WHERE usuario_id = :usuario_id;";
 
+                $stmt = $this->pdo->prepare($sql);
+                $stmt->bindParam(':usuario_id', $usuario_id);
+                $stmt->execute();
+
+                $libros = $stmt->fetchAll(PDO::FETCH_ASSOC);
+            } catch (PDOException $e) {
+                echo "Error: " . $e->getMessage();
+                $libros = [];
+            }
+
+            return $libros;
+        }
+
+        public function agregarLibro(int $usuario_id,string $texto): void {
+            try {
+                $sql = "INSERT INTO libros (usuario_id,titulo, leido) VALUES (:usuario_id,:libro, 0)";
+
+                $stmt = $this->pdo->prepare($sql);
+                $stmt->bindParam(':usuario_id', $usuario_id);
+                $stmt->bindParam(':libro', $texto);
+
+                $stmt->execute();
+            } catch (PDOException $e) {
+                echo "Error: " . $e->getMessage();
+            }
+        }
 }
