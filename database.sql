@@ -1,7 +1,4 @@
--- ============================================================
--- Proyecto: MyBook (Mi biblioteca personal)
--- Base de datos: mybook_clase
--- ============================================================
+
 
 CREATE DATABASE IF NOT EXISTS mybook_clase
     CHARACTER SET utf8mb4

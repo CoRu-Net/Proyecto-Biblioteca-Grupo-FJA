@@ -1,6 +1,6 @@
 <?php
 declare (strict_types=1);
-    namespace modelo;
+    namespace Modelo;
     use PDO;
     use PDOException;
 
