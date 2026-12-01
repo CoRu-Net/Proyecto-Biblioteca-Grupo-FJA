@@ -1,25 +1,26 @@
 <?php
-    declare (strict_types=1);
-    require_once __DIR__ . '/../modelo/UsuarioModel.php';
-    use modelo\UsuarioModel;
+declare(strict_types=1);
 
-    class UsuarioController {
-        private UsuarioModel $usuarioModelo;
+require_once __DIR__ . '/../modelo/UsuarioModel.php';
+use Modelo\UsuarioModel;
 
-        public function __construct(UsuarioModel $usuarioModelo) {
-            $this->usuarioModelo = $usuarioModelo;
-        }
+class UsuarioController {
+    private UsuarioModel $usuarioModelo;
 
-        public function registro() {
-
-        }
-
-        public function login() {
-
-        }
-
-        public function logout() {
-
-        }
+    public function __construct(UsuarioModel $usuarioModelo) {
+        $this->usuarioModelo = $usuarioModelo;
     }
-?>
+    
+    public function registro(): array {
+        return ['vista' => 'registroView', 'error' => ''];
+    }
+
+    public function login(): array {
+        return ['vista' => 'loginView', 'error' => '', 'email' => ''];
+    }
+
+    public function logout(): void {
+        header('Location: index.php?accion=login');
+        exit;
+    }
+}
