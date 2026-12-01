@@ -1,12 +1,12 @@
 <?php
-    declare (strict_types=1);
+declare (strict_types=1);
     namespace modelo;
     use PDO;
     use PDOException;
 
     class UsuarioModel {
     private PDO $pdo; 
-    
+
     public function __construct(PDO $pdo){
         $this->pdo = $pdo;
 
