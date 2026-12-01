@@ -5,41 +5,42 @@ use PDO;
 use PDOException;
 
 class UsuarioModel {
-    private PDO $pdo 
+    private PDO $pdo;
     public function __construct($pdo){
         $this->pdo = $pdo;
 
     }
  public function obtenerPorEmail(string $email){
  try {
-            $sql = "SELECT id, nombre, email, password FROM usuarios WHERE email = :email LIMIT 1";
-            $stmt = $this->pdo->prepare($sql);
-            $stmt->bindParam(':email', $email, PDO::PARAM_STR);
+            $sql = "SELECT id, nombre, email, password FROM usuarios WHERE email = :email";
+             $stmt = $this->pdo->prepare($sql);
+            $stmt->bindParam(':email', $email);
             $stmt->execute();
 
-            $usuario = $stmt->fetch(PDO::FETCH_ASSOC);
-            return $usuario ?: null;
+            $usuario = $stmt->fetchAll(PDO::FETCH_ASSOC);
         } catch (PDOException $e) {
-            error_log("Error en obtenerPorEmail: " . $e->getMessage());
-            return null;
+            echo "Error: " . $e->getMessage();
+            $usuario = [];
         }
- }
 
-     public function agregarUsuario(string $nombre, string $email, string $passwordHash): bool {
-           try {
+        return $usuario;
+    }
+
+   public function agregarUsuario(string $nombre, string $email, string $passwordHash): void {
+        try {
             $sql = "INSERT INTO usuarios (nombre, email, password) VALUES (:nombre, :email, :password)";
-            $stmt = $this->pdo->prepare($sql);
-            $stmt->bindParam(':nombre', $nombre, PDO::PARAM_STR);
-            $stmt->bindParam(':email', $email, PDO::PARAM_STR);
-            $stmt->bindParam(':password', $passwordHash, PDO::PARAM_STR);
 
-            return $stmt->execute();
+            $stmt = $this->pdo->prepare($sql);
+            $stmt->bindParam(':nombre', $nombre);
+            $stmt->bindParam(':email', $email);
+            $stmt->bindParam(':password', $passwordHash);
+            $stmt->execute();
         } catch (PDOException $e) {
-            error_log("Error en agregarUsuario: " . $e->getMessage());
-            return false;
+            echo "Error: " . $e->getMessage();
         }
     }
-    }
-
-
+}
 ?>
+
+
+
