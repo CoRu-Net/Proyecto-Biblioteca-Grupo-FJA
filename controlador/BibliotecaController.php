@@ -11,8 +11,14 @@
         }
 
         public function verBiblioteca() {
-
+            if (empty($_SESSION['usuario_id'])){
+                header('Location: index.php?accion=login');
+                exit;
+            }
+             $libros = $this->libroModelo->obtenerLibros((int) $_SESSION['usuario_id']);
+            require __DIR__ . '/../vista/bibliotecaView.php';
         }
+        
 
         public function añadirLibro() {
             if(empty($_SESSION['usuario_id'])){
