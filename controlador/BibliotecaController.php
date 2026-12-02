@@ -12,7 +12,20 @@ class BibliotecaController {
     }
 
     public function verBiblioteca(): array {
-        return ['vista' => 'bibliotecaView', 'nombre' => 'prueba', 'libros' => []];
+        if (empty($_SESSION['usuario_id'])) {
+            header('Location: index.php?accion=login');
+            exit;
+        }
+
+        $usuarioId = (int) $_SESSION['usuario_id'];
+        $nombre = $_SESSION['usuario_nombre'] ?? $_SESSION['nombre'] ?? 'Usuario';
+        $libros = $this->libroModelo->obtenerLibros($usuarioId);
+
+        return [
+            'vista' => 'bibliotecaView',
+            'nombre' => $nombre,
+            'libros' => $libros,
+        ];
     }
 
     public function añadirLibro(): void {
