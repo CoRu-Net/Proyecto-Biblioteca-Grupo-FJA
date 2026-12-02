@@ -1,3 +1,8 @@
+<?php
+$errores = $data['errores'] ?? $errores ?? [];
+$nombre = $data['nombre'] ?? $nombre ?? '';
+$email = $data['email'] ?? $email ?? '';
+?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -11,18 +16,19 @@
         <h1>Registro de usuarios</h1>
 
         <?php if (!empty($errores)): ?>
-            <ul>
+            <ul role="alert" style="color: #c62828;">
                 <?php foreach ($errores as $error): ?>
-                    <li><?= htmlspecialchars($error) ?></li>
+                    <li><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></li>
                 <?php endforeach; ?>
             </ul>
         <?php endif; ?>
+
         <form action="index.php?accion=registro" method="POST">
             <label for="nombre">Nombre:</label>
-            <input type="text" id="nombre" name="nombre" value="<?= htmlspecialchars($nombre ?? '') ?>" maxlength="100" required>
+            <input type="text" id="nombre" name="nombre" value="<?= htmlspecialchars($nombre, ENT_QUOTES, 'UTF-8') ?>" maxlength="100" required>
 
             <label for="email">Correo electrónico:</label>
-            <input type="email" id="email" name="email" value="<?= htmlspecialchars($email ?? '') ?>" maxlength="150" required>
+            <input type="email" id="email" name="email" value="<?= htmlspecialchars($email, ENT_QUOTES, 'UTF-8') ?>" maxlength="150" required>
 
             <label for="password">Contraseña:</label>
             <input type="password" id="password" name="password" minlength="8" required>
@@ -32,6 +38,7 @@
 
             <button type="submit">Registrarse</button>
         </form>
+
         <p>¿Ya tienes cuenta? <a href="index.php?accion=login">Inicia sesión</a></p>
     </main>
 </body>
