@@ -1,3 +1,7 @@
+<?php
+$nombre = $data['nombre'] ?? $nombre ?? 'Usuario';
+$libros = $data['libros'] ?? $libros ?? [];
+?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -7,6 +11,22 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
 </head>
 <body>
+    <header class="container">
+        <nav>
+            <ul>
+                <li><strong>MyBook</strong></li>
+            </ul>
+            <ul>
+                <li>Hola, <strong><?= htmlspecialchars($nombre, ENT_QUOTES, 'UTF-8') ?></strong></li>
+                <li>
+                    <form action="index.php?accion=logout" method="POST" style="margin: 0;">
+                        <button type="submit" class="secondary">Salir</button>
+                    </form>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
     <main class="container">
         <h1>Mi biblioteca</h1>
 
@@ -39,14 +59,37 @@
             <?php if (empty($libros)): ?>
                 <p>No tienes libros en tu biblioteca todavía.</p>
             <?php else: ?>
-                <ul>
-                    <?php foreach ($libros as $libro): ?>
-                        <li>
-                            <?= htmlspecialchars($libro['titulo'], ENT_QUOTES, 'UTF-8') ?>
-                            — <strong><?= $libro['leido'] ? 'Leído' : 'Pendiente' ?></strong>
-                        </li>
-                    <?php endforeach; ?>
-                </ul>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Título</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php foreach ($libros as $libro): ?>
+                            <tr>
+                                <td><?= htmlspecialchars($libro['titulo'], ENT_QUOTES, 'UTF-8') ?></td>
+                                <td><strong><?= !empty($libro['leido']) ? 'Leído' : 'Pendiente' ?></strong></td>
+                                <td>
+                                    <div style="display: flex; gap: 0.5rem;">
+                                        <form action="index.php?accion=cambiarEstado" method="POST" style="margin: 0;">
+                                            <input type="hidden" name="id" value="<?= (int) $libro['id'] ?>">
+                                            <button type="submit" class="outline">
+                                                <?= !empty($libro['leido']) ? 'Marcar como pendiente' : 'Marcar como leído' ?>
+                                            </button>
+                                        </form>
+                                        <form action="index.php?accion=eliminar" method="POST" style="margin: 0;">
+                                            <input type="hidden" name="id" value="<?= (int) $libro['id'] ?>">
+                                            <button type="submit" class="secondary outline">Eliminar</button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                </table>
             <?php endif; ?>
         </section>
     </main>
