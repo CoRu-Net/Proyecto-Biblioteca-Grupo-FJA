@@ -12,7 +12,64 @@ class UsuarioController {
     }
     
     public function registro(): array {
-        return ['vista' => 'registroView', 'error' => ''];
+        $errores = [];
+        $nombre = '';
+        $email = '';
+
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $nombre = trim($_POST['nombre'] ?? '');
+            $email = trim($_POST['email'] ?? '');
+            $password = $_POST['password'] ?? '';
+            $passwordConfirm = $_POST['password_confirm'] ?? '';
+
+            if ($nombre === '') {
+                $errores[] = 'El nombre es obligatorio.';
+            } elseif (mb_strlen($nombre, 'UTF-8') > 100) {
+                $errores[] = 'El nombre no puede superar los 100 caracteres.';
+            }
+
+            if ($email === '') {
+                $errores[] = 'El correo electrónico es obligatorio.';
+            } elseif (mb_strlen($email, 'UTF-8') > 150) {
+                $errores[] = 'El correo electrónico no puede superar los 150 caracteres.';
+            } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+                $errores[] = 'El formato del correo electrónico no es válido.';
+            }
+
+            if ($password === '') {
+                $errores[] = 'La contraseña es obligatoria.';
+            } elseif (mb_strlen($password, 'UTF-8') < 8) {
+                $errores[] = 'La contraseña debe tener al menos 8 caracteres.';
+            }
+
+            if ($password !== $passwordConfirm) {
+                $errores[] = 'Las contraseñas no coinciden.';
+            }
+
+            if (empty($errores)) {
+                if ($this->usuarioModelo->obtenerPorEmail($email) !== null) {
+                    $errores[] = 'Ese correo electrónico ya está registrado.';
+                }
+            }
+
+            if (empty($errores)) {
+                $ok = $this->usuarioModelo->agregarUsuario($nombre, $email, $password);
+
+                if ($ok) {
+                    header('Location: index.php?accion=login');
+                    exit;
+                }
+
+                $errores[] = 'No se pudo completar el registro. Inténtalo de nuevo.';
+            }
+        }
+
+        return [
+            'vista' => 'registroView',
+            'errores' => $errores,
+            'nombre' => $nombre,
+            'email' => $email,
+        ];
     }
 
     public function login(): array {
