@@ -74,6 +74,15 @@ class BibliotecaController {
     public function eliminarLibro(): void {
         $this->comprobarSesion();
 
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $usuarioId = (int) $_SESSION['usuario_id'];
+            $libroId = (int) ($_POST['id'] ?? 0);
+
+            if ($libroId <= 0 || !$this->libroModelo->eliminarLibro($usuarioId, $libroId)) {
+                $_SESSION['error'] = 'No se pudo eliminar el libro';
+            }
+        }
+
         header('Location: index.php?accion=biblioteca');
         exit;
     }

@@ -1,4 +1,8 @@
 <?php
+if (!isset($data)) {
+    header('Location: ../public/index.php');
+    exit;
+}
 $nombre = $data['nombre'] ?? $nombre ?? 'Usuario';
 $libros = $data['libros'] ?? $libros ?? [];
 ?>
