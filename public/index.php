@@ -2,16 +2,8 @@
     declare (strict_types=1);
     session_start();
 
-    //Borrad esto cuando tengais el login listo -Alejandro
-    $_SESSION['usuario_id'] = 1;
-
-
     use Modelo\LibroModel;
     use Modelo\UsuarioModel;
-    
-    if(session_status() !== PHP_SESSION_ACTIVE) {
-        session_start();
-    }
 
     require __DIR__ . '/../config.php';
     require_once __DIR__ . '/../modelo/UsuarioModel.php';
