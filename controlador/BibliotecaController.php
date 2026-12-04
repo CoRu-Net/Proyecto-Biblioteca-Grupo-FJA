@@ -11,11 +11,15 @@ class BibliotecaController {
         $this->libroModelo = $libroModelo;
     }
 
-    public function verBiblioteca(): array {
+    private function comprobarSesion(): void {
         if (empty($_SESSION['usuario_id'])) {
             header('Location: index.php?accion=login');
             exit;
         }
+    }
+
+    public function verBiblioteca(): array {
+        $this->comprobarSesion();
 
         $usuarioId = (int) $_SESSION['usuario_id'];
         $nombre = $_SESSION['usuario_nombre'] ?? $_SESSION['nombre'] ?? 'Usuario';
@@ -29,10 +33,8 @@ class BibliotecaController {
     }
 
     public function añadirLibro(): void {
-        if(empty($_SESSION['usuario_id'])){
-            header('Location: index.php?accion=biblioteca');
-            exit;
-        }
+        $this->comprobarSesion();
+
         if ($_SERVER['REQUEST_METHOD']!=='POST'){
             header('Location: index.php?accion=biblioteca');
             exit;
@@ -58,11 +60,15 @@ class BibliotecaController {
     }
 
     public function cambiarEstado(): void {
+        $this->comprobarSesion();
+
         header('Location: index.php?accion=biblioteca');
         exit;
     }
 
     public function eliminarLibro(): void {
+        $this->comprobarSesion();
+
         header('Location: index.php?accion=biblioteca');
         exit;
     }

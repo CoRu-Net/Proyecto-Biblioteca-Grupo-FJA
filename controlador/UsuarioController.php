@@ -73,11 +73,53 @@ class UsuarioController {
     }
 
     public function login(): array {
-        return ['vista' => 'loginView', 'error' => '', 'email' => ''];
+        if (!empty($_SESSION['usuario_id'])) {
+            header('Location: index.php?accion=biblioteca');
+            exit;
+        }
+
+        $error = '';
+        $email = '';
+
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $email = trim($_POST['email'] ?? '');
+            $password = $_POST['password'] ?? '';
+
+            if ($email === '' || $password === '') {
+                $error = 'Introduce tu correo electrónico y tu contraseña.';
+            } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+                $error = 'El formato del correo electrónico no es válido.';
+            } else {
+                $usuario = $this->usuarioModelo->obtenerPorEmail($email);
+
+                if ($usuario !== null && password_verify($password, $usuario['password'])) {
+                    session_regenerate_id(true);
+                    $_SESSION['usuario_id'] = (int) $usuario['id'];
+                    $_SESSION['nombre'] = $usuario['nombre'];
+
+                    header('Location: index.php?accion=biblioteca');
+                    exit;
+                }
+
+                $error = 'Correo electrónico o contraseña incorrectos.';
+            }
+        }
+
+        return [
+            'vista' => 'loginView',
+            'error' => $error,
+            'email' => $email,
+        ];
     }
 
     public function logout(): void {
-        header('Location: index.php?accion=login');
+        unset($_SESSION);
+
+        setcookie(session_name(), "", time() - 3600, "/");
+
+        session_destroy();
+
+        header("Location: index.php?accion=login");
         exit;
     }
 }
