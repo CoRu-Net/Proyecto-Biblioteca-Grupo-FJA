@@ -31,6 +31,15 @@
     $accion = $_GET['accion'] ?? $paginaPorDefecto;
     $data = [];
 
+    $accionesPrivadas = ['biblioteca', 'anadir', 'cambiarEstado', 'eliminar'];
+    $sesionValida = isset($_SESSION['usuario_id'])
+    && filter_var($_SESSION['usuario_id'], FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]) !== false;
+
+    if (in_array($accion, $accionesPrivadas, true) && !$sesionValida) {
+        header('Location: index.php?accion=login');
+        exit;
+    }
+    
     switch ($accion) {
         case 'registro':
             $data = $usuarioController->registro();

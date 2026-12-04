@@ -11,12 +11,17 @@ class BibliotecaController {
         $this->libroModelo = $libroModelo;
     }
 
-    private function comprobarSesion(): void {
-        if (empty($_SESSION['usuario_id'])) {
+      private function comprobarSesion(): void {
+        $usuarioId = $_SESSION['usuario_id'] ?? null;
+
+        if (
+            session_status() !== PHP_SESSION_ACTIVE ||
+            filter_var($usuarioId, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]) === false
+        ) {
             header('Location: index.php?accion=login');
             exit;
         }
-    }
+    }   
 
     public function verBiblioteca(): array {
         $this->comprobarSesion();
