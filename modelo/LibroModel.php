@@ -50,4 +50,17 @@
         }
     }
 
+    public function cambiarEstado(int $usuario_id, int $libro_id): bool {
+        try{
+            $sql = "UPDATE libros SET leido = CASE WHEN leido = 1 THEN 0 ELSE 1 END WHERE id = :id AND usuario_id = :usuario_id";
+            $stmnt = $this->pdo->prepare($sql);
+            $stmnt->bindValue(':id', $libro_id, PDO::PARAM_INT);
+            $stmnt->bindValue(':usuario_id', $usuario_id, PDO::PARAM_INT);
+            $stmnt->execute();
+            return $stmnt->rowCount() > 0;
+        }catch(PDOException $e){
+            return false;
+        }
+    }
+
 }

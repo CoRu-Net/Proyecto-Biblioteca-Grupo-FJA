@@ -51,7 +51,7 @@ class BibliotecaController {
                 header('Location: index.php?accion=biblioteca');
                 exit;
         }
-        if (mb_strlen($titulo, 'UTF_8') > 150){
+        if (mb_strlen($titulo, 'UTF-8') > 150){
             $_SESSION['error'] = 'El título no puede superar los 150 caracteres';
             header('Location: index.php?accion=biblioteca');
             exit;
@@ -66,6 +66,18 @@ class BibliotecaController {
 
     public function cambiarEstado(): void {
         $this->comprobarSesion();
+
+        if ($_SERVER['REQUEST_METHOD']==='POST'){
+            $usuarioId = (int) $_SESSION['usuario_id'];
+            $libroId = filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT, ['options' => ['min_range'=>1]]);
+
+            if($libroId === false || $libroId === null || !$this->libroModelo->cambiarEstado($usuarioId, $libroId)){
+            $_SESSION['error'] = 'No se pudo cambiar el estado del libro';
+            }
+            
+        }
+
+        
 
         header('Location: index.php?accion=biblioteca');
         exit;
