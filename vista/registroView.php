@@ -1,4 +1,8 @@
 <?php
+if (!isset($data)) {
+    header('Location: ../public/index.php');
+    exit;
+}
 $errores = $data['errores'] ?? $errores ?? [];
 $nombre = $data['nombre'] ?? $nombre ?? '';
 $email = $data['email'] ?? $email ?? '';
@@ -25,7 +29,7 @@ $email = $data['email'] ?? $email ?? '';
 
         <form action="index.php?accion=registro" method="POST">
             <label for="nombre">Nombre:</label>
-            <input type="text" id="nombre" name="nombre" value="<?= htmlspecialchars($nombre, ENT_QUOTES, 'UTF-8') ?>" maxlength="100" required>
+            <input type="text" id="nombre" name="nombre" value="<?= htmlspecialchars($nombre, ENT_QUOTES, 'UTF-8') ?>" maxlength="100" pattern=".*\S.*" title="El nombre no puede estar vacío ni superar los 100 caracteres." required>
 
             <label for="email">Correo electrónico:</label>
             <input type="email" id="email" name="email" value="<?= htmlspecialchars($email, ENT_QUOTES, 'UTF-8') ?>" maxlength="150" required>

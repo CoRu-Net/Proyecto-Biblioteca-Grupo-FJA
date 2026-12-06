@@ -1,5 +1,10 @@
 <?php
+if (!isset($data)) {
+    header('Location: ../public/index.php');
+    exit;
+}
 $error = $data['error'] ?? $error ?? '';
+$exito = $data['exito'] ?? $exito ?? '';
 $email = $data['email'] ?? $email ?? '';
 ?>
 <!DOCTYPE html>
@@ -15,15 +20,21 @@ $email = $data['email'] ?? $email ?? '';
         <h1>Iniciar sesión</h1>
         <p>Accede a tus libros personales.</p>
 
-        <?php if ($error !== '') { ?>
-            <p role="alert" style="color: #c62828;">
-                <?= htmlspecialchars($error) ?>
+        <?php if ($exito !== ''): ?>
+            <p role="status" style="color: #2e7d32;">
+                <?= htmlspecialchars($exito, ENT_QUOTES, 'UTF-8') ?>
             </p>
-        <?php } ?>
+        <?php endif; ?>
+
+        <?php if ($error !== ''): ?>
+            <p role="alert" style="color: #c62828;">
+                <?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?>
+            </p>
+        <?php endif; ?>
 
         <form action="index.php?accion=login" method="POST">
             <label for="email">Correo electrónico:</label>
-            <input type="email" id="email" name="email" value="<?= htmlspecialchars($email) ?>" maxlength="150" placeholder="nombre@ejemplo.com" required>
+            <input type="email" id="email" name="email" value="<?= htmlspecialchars($email, ENT_QUOTES, 'UTF-8') ?>" maxlength="150" placeholder="nombre@ejemplo.com" required>
 
             <label for="password">Contraseña:</label>
             <input type="password" id="password" name="password" placeholder="Introduce tu contraseña" required>
