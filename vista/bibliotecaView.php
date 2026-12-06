@@ -5,6 +5,7 @@ if (!isset($data)) {
 }
 $nombre = $data['nombre'] ?? $nombre ?? 'Usuario';
 $libros = $data['libros'] ?? $libros ?? [];
+$estadisticas = $data['estadisticas'] ?? $estadisticas ?? ['total' => 0, 'leidos' => 0, 'pendientes' => 0, 'porcentaje' => 0];
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -57,6 +58,29 @@ $libros = $data['libros'] ?? $libros ?? [];
                 <button type="submit">Añadir</button>
             </fieldset>
         </form>
+
+        <section aria-label="Estadísticas de lectura">
+            <h2>Estadísticas</h2>
+            <div class="grid">
+                <article>
+                    <small>Total</small>
+                    <h3><?= (int) $estadisticas['total'] ?></h3>
+                </article>
+                <article>
+                    <small>Leídos</small>
+                    <h3><?= (int) $estadisticas['leidos'] ?></h3>
+                </article>
+                <article>
+                    <small>Pendientes</small>
+                    <h3><?= (int) $estadisticas['pendientes'] ?></h3>
+                </article>
+                <article>
+                    <small>Progreso</small>
+                    <h3><?= htmlspecialchars((string) $estadisticas['porcentaje'], ENT_QUOTES, 'UTF-8') ?>%</h3>
+                </article>
+            </div>
+            <progress value="<?= (int) round((float) $estadisticas['porcentaje']) ?>" max="100"></progress>
+        </section>
 
         <section>
             <h2>Mis libros</h2>

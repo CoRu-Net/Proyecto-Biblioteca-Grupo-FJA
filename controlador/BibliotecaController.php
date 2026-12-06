@@ -29,11 +29,13 @@ class BibliotecaController {
         $usuarioId = (int) $_SESSION['usuario_id'];
         $nombre = $_SESSION['usuario_nombre'] ?? $_SESSION['nombre'] ?? 'Usuario';
         $libros = $this->libroModelo->obtenerLibros($usuarioId);
+        $estadisticas = $this->libroModelo->obtenerEstadisticas($usuarioId);
 
-        return [
+          return [
             'vista' => 'bibliotecaView',
             'nombre' => $nombre,
             'libros' => $libros,
+            'estadisticas' => $estadisticas,
         ];
     }
 
