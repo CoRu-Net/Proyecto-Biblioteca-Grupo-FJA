@@ -64,4 +64,37 @@
         }
     }
 
+    public function obtenerEstadisticas(int $usuario_id): array{
+        try{
+            $sql = "SELECT COUNT(*) AS total,
+            COALESCE(SUM(CASE WHEN leido = 1 THEN 1 ELSE 0 END), 0) AS leidos
+            FROM libros
+            WHERE usuario_id = :usuario_id";
+            $stmt = $this->pdo->prepare($sql);
+            $stmt->bindValue(':usuario_id', $usuario_id, PDO::PARAM_INT);
+            $stmt->execute();
+            $fila=$stmt->fetch(PDO::FETCH_ASSOC);
+
+            $total = (int) ($fila['total'] ?? 0);
+            $leidos = (int) ($fila['leidos'] ?? 0);
+            $pendientes = $total - $leidos;
+            $porcentaje = $total > 0? round(($leidos/$total) * 100, 1) : 0;
+
+            return[
+                'total' => $total,
+                'leidos' => $leidos,
+                'pendientes' => $pendientes,
+                'porcentaje' => $porcentaje,
+
+            ];
+        }catch(PDOException $e){
+        return [
+                'total' => 0,
+                'leidos' => 0,
+                'pendientes' => 0,
+                'porcentaje' => 0,
+            ];
+        }
+    }
+
 }
