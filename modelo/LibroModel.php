@@ -25,15 +25,16 @@
         return $libros;
     }
 
-    public function agregarLibro(int $usuario_id,string $texto): void {
+    public function agregarLibro(int $usuario_id,string $texto): bool {
         try {
-            $sql = "INSERT INTO libros (usuario_id,titulo, leido) VALUES (:usuario_id,:libro, 0)";
+           $sql = "INSERT INTO libros (usuario_id, titulo, leido) VALUES (:usuario_id, :libro, 0)";
             $stmt = $this->pdo->prepare($sql);
-            $stmt->bindParam(':usuario_id', $usuario_id);
-            $stmt->bindParam(':libro', $texto);
-            $stmt->execute();
+            $stmt->bindValue(':usuario_id', $usuario_id, PDO::PARAM_INT);
+            $stmt->bindValue(':libro', $texto, PDO::PARAM_STR);
+            return $stmt->execute();
         } catch (PDOException $e) {
             echo "Error: " . $e->getMessage();
+            return false;
         }
     }
 
