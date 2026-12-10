@@ -19,7 +19,7 @@
             $stmt->execute();
             $libros = $stmt->fetchAll(PDO::FETCH_ASSOC);
         } catch (PDOException $e) {
-            echo "Error: " . $e->getMessage();
+            error_log($e->getMessage());
             $libros = [];
         }
         return $libros;
@@ -33,7 +33,7 @@
             $stmt->bindValue(':libro', $texto, PDO::PARAM_STR);
             return $stmt->execute();
         } catch (PDOException $e) {
-            echo "Error: " . $e->getMessage();
+            error_log($e->getMessage());
             return false;
         }
     }

@@ -12,11 +12,8 @@ class UsuarioController {
     }
     
     public function registro(): array {
-        $errores = [];
-        $nombre = '';
-        $email = '';
-
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $errores = [];
             $nombre = trim($_POST['nombre'] ?? '');
             $email = trim($_POST['email'] ?? '');
             $password = $_POST['password'] ?? '';
@@ -56,13 +53,25 @@ class UsuarioController {
                 $ok = $this->usuarioModelo->agregarUsuario($nombre, $email, $password);
 
                 if ($ok) {
+                    $_SESSION['exito'] = 'Cuenta creada correctamente. Ya puedes iniciar sesión.';
                     header('Location: index.php?accion=login');
                     exit;
                 }
 
                 $errores[] = 'No se pudo completar el registro. Inténtalo de nuevo.';
             }
+
+            $_SESSION['flash_errores'] = $errores;
+            $_SESSION['flash_nombre'] = $nombre;
+            $_SESSION['flash_email'] = $email;
+            header('Location: index.php?accion=registro');
+            exit;
         }
+
+        $errores = $_SESSION['flash_errores'] ?? [];
+        $nombre = $_SESSION['flash_nombre'] ?? '';
+        $email = $_SESSION['flash_email'] ?? '';
+        unset($_SESSION['flash_errores'], $_SESSION['flash_nombre'], $_SESSION['flash_email']);
 
         return [
             'vista' => 'registroView',
@@ -78,15 +87,14 @@ class UsuarioController {
             exit;
         }
 
-        $error = '';
-        $email = '';
-
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $email = trim($_POST['email'] ?? '');
             $password = $_POST['password'] ?? '';
 
             if ($email === '' || $password === '') {
                 $error = 'Introduce tu correo electrónico y tu contraseña.';
+            } elseif (mb_strlen($email, 'UTF-8') > 150) {
+                $error = 'El correo electrónico no puede superar los 150 caracteres.';
             } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
                 $error = 'El formato del correo electrónico no es válido.';
             } else {
@@ -103,17 +111,33 @@ class UsuarioController {
 
                 $error = 'Correo electrónico o contraseña incorrectos.';
             }
+
+            $_SESSION['flash_error'] = $error;
+            $_SESSION['flash_email'] = $email;
+            header('Location: index.php?accion=login');
+            exit;
         }
+
+        $error = $_SESSION['flash_error'] ?? '';
+        $exito = $_SESSION['exito'] ?? '';
+        $email = $_SESSION['flash_email'] ?? '';
+        unset($_SESSION['flash_error'], $_SESSION['exito'], $_SESSION['flash_email']);
 
         return [
             'vista' => 'loginView',
             'error' => $error,
+            'exito' => $exito,
             'email' => $email,
         ];
     }
 
     public function logout(): void {
-        unset($_SESSION);
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            header('Location: index.php?accion=biblioteca');
+            exit;
+        }
+
+        $_SESSION = [];
 
         setcookie(session_name(), "", time() - 3600, "/");
 

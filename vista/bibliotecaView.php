@@ -6,6 +6,8 @@ if (!isset($data)) {
 $nombre = $data['nombre'] ?? $nombre ?? 'Usuario';
 $libros = $data['libros'] ?? $libros ?? [];
 $estadisticas = $data['estadisticas'] ?? $estadisticas ?? ['total' => 0, 'leidos' => 0, 'pendientes' => 0, 'porcentaje' => 0];
+$error = $data['error'] ?? '';
+$exito = $data['exito'] ?? '';
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -35,11 +37,16 @@ $estadisticas = $data['estadisticas'] ?? $estadisticas ?? ['total' => 0, 'leidos
     <main class="container">
         <h1>Mi biblioteca</h1>
 
-        <?php if (!empty($_SESSION['error'])): ?>
+        <?php if ($error !== ''): ?>
             <p role="alert" style="color: #c62828;">
-                <?= htmlspecialchars($_SESSION['error'], ENT_QUOTES, 'UTF-8') ?>
+                <?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?>
             </p>
-            <?php unset($_SESSION['error']); ?>
+        <?php endif; ?>
+
+        <?php if ($exito !== ''): ?>
+            <p role="status" style="color: #2e7d32;">
+                <?= htmlspecialchars($exito, ENT_QUOTES, 'UTF-8') ?>
+            </p>
         <?php endif; ?>
 
         <form action="index.php?accion=anadir" method="POST">
